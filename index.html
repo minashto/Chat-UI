@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insta DM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat">
+        <div class="sidebar">
+            <div class="contacts">
+                <div class="contact active">markz</div>
+                <div class="contact">taylor</div>
+                <div class="contact">cristiano</div>
+            </div>
+        </div>
+        
+        <div class="main">
+            <div class="messages">
+                <div class="msg received">Hey! How's it going?</div>
+                <div class="msg sent">All good!</div>
+                <div class="msg received">Nice photos 👌</div>
+            </div>
+            
+            <div class="input">
+                <input type="text" placeholder="Message...">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('button').onclick = function() {
+            let input = document.querySelector('input');
+            if(input.value) {
+                let msg = document.createElement('div');
+                msg.className = 'msg sent';
+                msg.textContent = input.value;
+                document.querySelector('.messages').appendChild(msg);
+                input.value = '';
+            }
+        };
+    </script>
+</body>
+</html>
